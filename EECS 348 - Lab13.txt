@@ -1,0 +1,38 @@
+Gavin Gierich
+EECS 348 - Lab 13
+12/1/2025
+
+1. 
+	Yes, there is a fault in the loop. It starts at 1 instead of 0 so it never checks the first lecture. This could mess up the absent count variable if the first lecture is a 0. 
+
+
+2. 
+	Test Case       : [1,0,0,0,1,1,1,1,1,1]
+	Expected Output : true
+	Actual Output   : true
+   
+	Explanation     : Although we got the correct output, the line with the fault was still executed. With this test case, we were just lucky to have gotten the same output as expected. When running the fail_lecture function, there is no test case with 10 values that would not execute the fault line. 
+
+
+3. 
+	Test Case       : [1,0,0,0,1,1,1,1,1,1]
+	Expected Output : true
+	Actual Output   : true
+
+	Explanation     : This will execute the faulty loop but never have an internal error state
+
+
+4. 
+	Test Case       : [0,1,0,1,1,1,1,1,1,1,1]
+	Expected Output : false
+	Actual Output   : false
+
+	Explanation     : This will have an error state as absent count will be 1 when it should be 2, but it will still produce the correct output. 
+
+
+5.
+	Test Case       : [0,0,0,1,1,1,1,1,1,1]
+	Expected Output : true
+	Actual Output   : false
+
+	Explanation     : This will produce the incorrect output as the absent count is only 2 when it should be 3
